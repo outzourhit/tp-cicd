@@ -28,7 +28,7 @@ public class Tache {
     }
 
     public void basculer() {
-        this.faite = !this.faite;
+        this.faite = true;
     }
 
     public Long getId() {

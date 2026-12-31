@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes tâches</title>
+</head>
+<body>
+  <h1>Mes tâches</h1>
+
+  <form th:action="@{/taches}" method="post">
+    <input type="text" name="titre" maxlength="200" placeholder="Nouvelle tâche" required>
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <p th:if="${taches.isEmpty()}">Aucune tâche.</p>
+
+  <ul>
+    <li th:each="tache : ${taches}">
+      <span th:text="${tache.titre}">Titre</span>
+      <strong th:if="${tache.faite}">(faite)</strong>
+      <form th:action="@{/taches/{id}/basculer(id=${tache.id})}" method="post" style="display:inline">
+        <button type="submit" th:text="${tache.faite} ? 'Rouvrir' : 'Terminer'">Terminer</button>
+      </form>
+      <form th:action="@{/taches/{id}/supprimer(id=${tache.id})}" method="post" style="display:inline">
+        <button type="submit">Supprimer</button>
+      </form>
+    </li>
+  </ul>
+</body>
+</html>

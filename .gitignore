@@ -1,0 +1,14 @@
+# Compilation
+target/
+
+# Secrets locaux
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
